@@ -1,0 +1,102 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.Insets?>
+
+<BorderPane fx:id="root"
+            xmlns="http://javafx.com/javafx/17"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="alternate.smartbus.ui.VoyageViewController"
+            stylesheets="@css/styles.css"
+            style="-fx-background-color: #1e1e2f;">
+
+    <!-- Top: Title + Toggle -->
+    <top>
+        <HBox alignment="CENTER_LEFT" spacing="10">
+            <padding>
+                <Insets top="20" right="20" bottom="20" left="20"/>
+            </padding>
+            <Label text="🚌 Gestion des Voyages"
+                   style="-fx-font-size: 28px; -fx-font-weight: bold; -fx-text-fill: #f0f0f0;"/>
+            <ToggleButton fx:id="themeToggle" text="☀️ Light"/>
+        </HBox>
+    </top>
+
+    <!-- Left: Form Card -->
+    <left>
+        <ScrollPane fitToWidth="true" style="-fx-background: transparent; -fx-border-color: transparent;">
+            <VBox spacing="20" styleClass="card" prefWidth="380">
+                <padding>
+                    <Insets top="20" right="20" bottom="20" left="20"/>
+                </padding>
+
+                <Label text="Ajouter / Modifier un Voyage" styleClass="card-title"/>
+
+                <GridPane hgap="10" vgap="15">
+                    <columnConstraints>
+                        <ColumnConstraints percentWidth="45"/>
+                        <ColumnConstraints percentWidth="55"/>
+                    </columnConstraints>
+
+                    <!-- Places disponibles -->
+                    <Label text="Places disponibles:" styleClass="label-field" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+                    <TextField fx:id="placesField" GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+
+                    <!-- Prix -->
+                    <Label text="Prix (DT):" styleClass="label-field" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+                    <TextField fx:id="prixField" GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+
+                    <!-- Ligne ID -->
+                    <Label text="ID Ligne:" styleClass="label-field" GridPane.rowIndex="2" GridPane.columnIndex="0"/>
+                    <ComboBox fx:id="ligneIdCombo" GridPane.rowIndex="2" GridPane.columnIndex="1"/>
+
+                    <!-- Conducteur ID -->
+                    <Label text="ID Conducteur:" styleClass="label-field" GridPane.rowIndex="3" GridPane.columnIndex="0"/>
+                    <ComboBox fx:id="conducteurIdCombo" GridPane.rowIndex="3" GridPane.columnIndex="1"/>
+
+                    <!-- Véhicule ID -->
+                    <Label text="ID Véhicule:" styleClass="label-field" GridPane.rowIndex="4" GridPane.columnIndex="0"/>
+                    <ComboBox fx:id="vehiculeIdCombo" GridPane.rowIndex="4" GridPane.columnIndex="1"/>
+
+                    <!-- Horaire ID -->
+                    <Label text="ID Horaire:" styleClass="label-field" GridPane.rowIndex="5" GridPane.columnIndex="0"/>
+                    <ComboBox fx:id="horaireIdCombo" GridPane.rowIndex="5" GridPane.columnIndex="1"/>
+                </GridPane>
+
+                <!-- Buttons -->
+                <HBox spacing="10" alignment="CENTER">
+                    <Button text="Ajouter" fx:id="ajouterButton" styleClass="btn btn-success" prefWidth="90"/>
+                    <Button text="Modifier" fx:id="modifierButton" styleClass="btn btn-primary" prefWidth="90"/>
+                    <Button text="Supprimer" fx:id="supprimerButton" styleClass="btn btn-danger" prefWidth="90"/>
+                </HBox>
+            </VBox>
+        </ScrollPane>
+    </left>
+
+    <!-- Center: TableView Card -->
+    <center>
+        <VBox spacing="15" styleClass="card">
+            <padding>
+                <Insets top="20" right="20" bottom="20" left="20"/>
+            </padding>
+
+            <Label text="Voyages existants (Avec détails)" styleClass="card-title"/>
+            <TableView fx:id="voyageTable" prefHeight="400" styleClass="table-striped">
+                <columns>
+                    <TableColumn fx:id="voyageIdCol" text="ID" prefWidth="60"/>
+                    <TableColumn fx:id="placesCol" text="Places" prefWidth="60"/>
+                    <TableColumn fx:id="prixCol" text="Prix" prefWidth="60"/>
+                    <TableColumn fx:id="ligneCol" text="Ligne" prefWidth="120"/>
+                    <TableColumn fx:id="chauffeurCol" text="Chauffeur" prefWidth="150"/>
+                    <TableColumn fx:id="vehiculeCol" text="Véhicule" prefWidth="180"/>
+                    <TableColumn fx:id="dateCol" text="Date" prefWidth="90"/>
+                    <TableColumn fx:id="departCol" text="Départ" prefWidth="70"/>
+                    <TableColumn fx:id="arriveCol" text="Arrivée" prefWidth="70"/>
+                    <TableColumn fx:id="retardCol" text="Retard" prefWidth="70"/>
+                </columns>
+            </TableView>
+        </VBox>
+    </center>
+
+</BorderPane>

@@ -1,0 +1,54 @@
+.root {
+    -fx-background-color: #f0f0f0;
+}
+
+.header {
+    -fx-background-color: #e0e0e0;
+    -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.1), 8,0,0,0);
+}
+
+.header-title {
+    -fx-text-fill: #333333;
+}
+
+.card {
+    -fx-background-color: #ffffff;
+    -fx-background-radius: 10;
+    -fx-border-radius: 10;
+    -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.1), 8,0,0,0);
+}
+
+.card-title {
+    -fx-text-fill: #333333;
+}
+
+.label-field {
+    -fx-text-fill: #333333;
+}
+
+.btn {
+    -fx-text-fill: #fff;
+}
+
+.table-view {
+    -fx-background-color: transparent;
+    -fx-table-cell-border-color: transparent;
+    -fx-text-fill: #333333;
+}
+
+.table-row-cell:odd {
+    -fx-background-color: #f9f9f9;
+}
+
+.table-row-cell:even {
+    -fx-background-color: #eaeaea;
+}
+
+.table-cell {
+    -fx-text-fill: #333333;
+}
+
+.btn-toggle {
+    -fx-background-color: #cccccc;
+    -fx-text-fill: #333333;
+}

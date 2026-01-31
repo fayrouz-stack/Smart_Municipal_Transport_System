@@ -1,0 +1,86 @@
+/* Root background */
+.root {
+    -fx-background-color: #1e1e2f;
+}
+
+/* Header */
+.header {
+    -fx-padding: 20;
+    -fx-background-color: #2a2a3d;
+    -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.3), 8,0,0,0);
+}
+
+.header-title {
+    -fx-font-size: 28px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #f0f0f0;
+}
+
+/* Cards */
+.card {
+    -fx-background-color: #2a2a3d;
+    -fx-background-radius: 10;
+    -fx-border-radius: 10;
+    -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.3), 8,0,0,0);
+}
+
+/* Card titles */
+.card-title {
+    -fx-font-size: 20px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #f0f0f0;
+}
+
+/* Labels inside forms */
+.label-field {
+    -fx-text-fill: #f0f0f0;
+}
+
+/* Buttons */
+.btn {
+    -fx-cursor: hand;
+    -fx-text-fill: #fff;
+    -fx-font-weight: bold;
+    -fx-background-radius: 5;
+    -fx-padding: 6 12 6 12;
+}
+
+.btn-success { -fx-background-color: #28a745; }
+.btn-primary { -fx-background-color: #007bff; }
+.btn-danger  { -fx-background-color: #dc3545; }
+
+.btn:hover {
+    -fx-opacity: 0.85;
+}
+
+/* TableView styling */
+.table-view {
+    -fx-background-color: transparent;
+    -fx-table-cell-border-color: transparent;
+    -fx-text-fill: #f0f0f0;
+}
+
+.table-row-cell:odd {
+    -fx-background-color: #2c2c40;
+}
+
+.btn-toggle {
+    -fx-background-color: #444466;
+    -fx-text-fill: #f0f0f0;
+    -fx-font-weight: bold;
+    -fx-background-radius: 5;
+    -fx-padding: 4 10 4 10;
+}
+
+.btn-toggle:hover {
+    -fx-opacity: 0.85;
+}
+
+
+.table-row-cell:even {
+    -fx-background-color: #34344d;
+}
+
+.table-cell {
+    -fx-text-fill: #f0f0f0;
+}

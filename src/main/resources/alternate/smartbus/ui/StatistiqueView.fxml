@@ -1,0 +1,203 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.chart.*?>
+<?import javafx.geometry.Insets?>
+
+<BorderPane xmlns="http://javafx.com/javafx/17"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="alternate.smartbus.ui.StatistiqueViewController"
+            stylesheets="@../css/styles.css, @../css/chart-styles.css">
+
+    <top>
+        <VBox spacing="0">
+            <HBox styleClass="header" alignment="CENTER_LEFT" spacing="20">
+                <padding>
+                    <Insets top="20" right="30" bottom="20" left="30"/>
+                </padding>
+
+                <Label text="📊" style="-fx-font-size: 32px;"/>
+                <Label text="Statistiques et Analyses" styleClass="header-title"/>
+                <Label text="SmartBus" styleClass="header-subtitle"/>
+
+                <Region HBox.hgrow="ALWAYS"/>
+
+                <Button text="↻ Actualiser" styleClass="btn-primary" fx:id="refreshButton"/>
+                <Button text="📄 Exporter PDF" styleClass="btn-secondary" fx:id="exportPdfButton"/>
+                <Button text="📊 Exporter Excel" styleClass="btn-success" fx:id="exportExcelButton"/>
+            </HBox>
+
+            <HBox styleClass="search-section" spacing="15" alignment="CENTER_LEFT">
+                <padding>
+                    <Insets left="30" right="30" top="15" bottom="15"/>
+                </padding>
+
+                <Label text="Période:" styleClass="label-field"/>
+                <DatePicker fx:id="startDatePicker" promptText="Date début"/>
+                <Label text="-" styleClass="label-field"/>
+                <DatePicker fx:id="endDatePicker" promptText="Date fin"/>
+
+                <Region HBox.hgrow="ALWAYS"/>
+
+                <Button text="Appliquer filtre" styleClass="btn-info" fx:id="applyFilterButton"/>
+            </HBox>
+        </VBox>
+    </top>
+
+    <center>
+        <ScrollPane fitToWidth="true" styleClass="card">
+            <VBox spacing="30" style="-fx-padding: 25;">
+
+                <!-- Cartes de statistiques générales -->
+                <VBox spacing="15">
+                    <Label text="Aperçu général" styleClass="card-title"/>
+
+                    <GridPane hgap="20" vgap="20">
+                        <columnConstraints>
+                            <ColumnConstraints percentWidth="20"/>
+                            <ColumnConstraints percentWidth="20"/>
+                            <ColumnConstraints percentWidth="20"/>
+                            <ColumnConstraints percentWidth="20"/>
+                            <ColumnConstraints percentWidth="20"/>
+                        </columnConstraints>
+
+                        <VBox styleClass="stat-card" alignment="CENTER" spacing="10"
+                              GridPane.columnIndex="0" GridPane.rowIndex="0">
+                            <Label text="🚍" styleClass="stat-icon"/>
+                            <Label text="Voyages" styleClass="stat-title"/>
+                            <Label fx:id="totalVoyagesStat" text="0" styleClass="stat-value"/>
+                        </VBox>
+
+                        <VBox styleClass="stat-card" alignment="CENTER" spacing="10"
+                              GridPane.columnIndex="1" GridPane.rowIndex="0">
+                            <Label text="💺" styleClass="stat-icon"/>
+                            <Label text="Places" styleClass="stat-title"/>
+                            <Label fx:id="totalPlacesStat" text="0" styleClass="stat-value"/>
+                        </VBox>
+
+                        <VBox styleClass="stat-card" alignment="CENTER" spacing="10"
+                              GridPane.columnIndex="2" GridPane.rowIndex="0">
+                            <Label text="👤" styleClass="stat-icon"/>
+                            <Label text="Chauffeurs" styleClass="stat-title"/>
+                            <Label fx:id="totalChauffeursStat" text="0" styleClass="stat-value"/>
+                        </VBox>
+
+                        <VBox styleClass="stat-card" alignment="CENTER" spacing="10"
+                              GridPane.columnIndex="3" GridPane.rowIndex="0">
+                            <Label text="🚌" styleClass="stat-icon"/>
+                            <Label text="Véhicules" styleClass="stat-title"/>
+                            <Label fx:id="totalVehiculesStat" text="0" styleClass="stat-value"/>
+                        </VBox>
+
+                        <VBox styleClass="stat-card" alignment="CENTER" spacing="10"
+                              GridPane.columnIndex="4" GridPane.rowIndex="0">
+                            <Label text="🛣️" styleClass="stat-icon"/>
+                            <Label text="Lignes" styleClass="stat-title"/>
+                            <Label fx:id="totalLignesStat" text="0" styleClass="stat-value"/>
+                        </VBox>
+                    </GridPane>
+                </VBox>
+
+                <Separator/>
+
+                <!-- Graphiques principaux -->
+                <GridPane hgap="20" vgap="20">
+                    <columnConstraints>
+                        <ColumnConstraints percentWidth="50"/>
+                        <ColumnConstraints percentWidth="50"/>
+                    </columnConstraints>
+
+                    <VBox spacing="15" GridPane.columnIndex="0" GridPane.rowIndex="0">
+                        <Label text="Voyages par ligne" styleClass="card-title"/>
+                        <BarChart fx:id="voyagesParLigneChart" prefHeight="300">
+                            <xAxis>
+                                <CategoryAxis label="Lignes"/>
+                            </xAxis>
+                            <yAxis>
+                                <NumberAxis label="Nombre de voyages"/>
+                            </yAxis>
+                        </BarChart>
+                    </VBox>
+
+                    <VBox spacing="15" GridPane.columnIndex="1" GridPane.rowIndex="0">
+                        <Label text="Répartition par mois" styleClass="card-title"/>
+                        <PieChart fx:id="voyagesParMoisChart" prefHeight="300"/>
+                    </VBox>
+
+                    <VBox spacing="15" GridPane.columnIndex="0" GridPane.rowIndex="1">
+                        <Label text="Revenus par mois" styleClass="card-title"/>
+                        <LineChart fx:id="revenusParMoisChart" prefHeight="300">
+                            <xAxis>
+                                <CategoryAxis label="Mois"/>
+                            </xAxis>
+                            <yAxis>
+                                <NumberAxis label="Revenus (DT)"/>
+                            </yAxis>
+                        </LineChart>
+                    </VBox>
+
+                    <VBox spacing="15" GridPane.columnIndex="1" GridPane.rowIndex="1">
+                        <Label text="Revenus journaliers" styleClass="card-title"/>
+                        <AreaChart fx:id="revenusJournaliersChart" prefHeight="300">
+                            <xAxis>
+                                <CategoryAxis label="Date"/>
+                            </xAxis>
+                            <yAxis>
+                                <NumberAxis label="Revenus (DT)"/>
+                            </yAxis>
+                        </AreaChart>
+                    </VBox>
+                </GridPane>
+
+                <Separator/>
+
+                <!-- Top chauffeurs et prochains voyages -->
+                <GridPane hgap="20" vgap="20">
+                    <columnConstraints>
+                        <ColumnConstraints percentWidth="50"/>
+                        <ColumnConstraints percentWidth="50"/>
+                    </columnConstraints>
+
+                    <VBox spacing="15" GridPane.columnIndex="0" GridPane.rowIndex="0">
+                        <Label text="🏆 Top 5 chauffeurs" styleClass="card-title"/>
+                        <TableView fx:id="topChauffeursTable" prefHeight="200">
+                            <columns>
+                                <TableColumn text="Rang" prefWidth="50"/>
+                                <TableColumn text="Nom" prefWidth="150"/>
+                                <TableColumn text="Prénom" prefWidth="150"/>
+                                <TableColumn text="Voyages" prefWidth="100"/>
+                            </columns>
+                        </TableView>
+                    </VBox>
+
+                    <VBox spacing="15" GridPane.columnIndex="1" GridPane.rowIndex="0">
+                        <Label text="⏳ Prochains voyages" styleClass="card-title"/>
+                        <TableView fx:id="prochainsVoyagesTable" prefHeight="200">
+                            <columns>
+                                <TableColumn text="ID" prefWidth="50"/>
+                                <TableColumn text="Ligne" prefWidth="120"/>
+                                <TableColumn text="Date" prefWidth="100"/>
+                                <TableColumn text="Départ" prefWidth="80"/>
+                                <TableColumn text="Places" prefWidth="80"/>
+                            </columns>
+                        </TableView>
+                    </VBox>
+                </GridPane>
+            </VBox>
+        </ScrollPane>
+    </center>
+
+    <bottom>
+        <HBox styleClass="status-bar" alignment="CENTER_RIGHT" spacing="20">
+            <padding>
+                <Insets left="30" right="30" top="10" bottom="10"/>
+            </padding>
+
+            <Label text="Dernière mise à jour:" styleClass="status-label"/>
+            <Label fx:id="lastUpdateLabel" text="Maintenant" styleClass="status-value"/>
+            <Label text="●" style="-fx-text-fill: #28a745; -fx-font-size: 12px;"/>
+        </HBox>
+    </bottom>
+
+</BorderPane>

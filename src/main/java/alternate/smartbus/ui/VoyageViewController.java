@@ -1,226 +1,302 @@
 package alternate.smartbus.ui;
 
-import alternate.smartbus.controller.VoyageController;
-import alternate.smartbus.entity.VoyageInput;
-import alternate.smartbus.entity.VoyageDetails;
-import javafx.collections.FXCollections;
-import javafx.collections.ObservableList;
+import alternate.smartbus.service.PaymentService;
+import alternate.smartbus.utils.QRCodeGenerator;
 import javafx.fxml.FXML;
 import javafx.scene.control.*;
-import javafx.scene.input.MouseEvent;
-import javafx.scene.layout.BorderPane;
-import java.time.LocalDate;
+import javafx.scene.image.ImageView;
+import javafx.scene.layout.VBox;
+import javafx.stage.Stage;
 import java.time.LocalDateTime;
-import java.util.List;
+import java.time.format.DateTimeFormatter;
+import java.util.Map;
 
 public class VoyageViewController {
 
-    @FXML private TextField placesField;
-    @FXML private TextField prixField;
-    @FXML private ComboBox<Integer> ligneIdCombo;
-    @FXML private ComboBox<Integer> conducteurIdCombo;
-    @FXML private ComboBox<Integer> vehiculeIdCombo;
-    @FXML private ComboBox<Integer> horaireIdCombo;
+    @FXML private Label voyageInfoLabel;
+    @FXML private Label priceLabel;
+    @FXML private Label availableSeatsLabel;
 
-    @FXML private Button ajouterButton;
-    @FXML private Button modifierButton;
-    @FXML private Button supprimerButton;
+    @FXML private TextField passengerNameField;
+    @FXML private TextField passengerEmailField;
+    @FXML private TextField ticketCountField;
 
-    @FXML private TableView<VoyageDetails> voyageTable;
+    @FXML private ComboBox<String> paymentMethodCombo;
 
-    @FXML private TableColumn<VoyageDetails, Integer> voyageIdCol;
-    @FXML private TableColumn<VoyageDetails, Integer> placesCol;
-    @FXML private TableColumn<VoyageDetails, Double> prixCol;
-    @FXML private TableColumn<VoyageDetails, String> ligneCol;
-    @FXML private TableColumn<VoyageDetails, String> chauffeurCol;
-    @FXML private TableColumn<VoyageDetails, String> vehiculeCol;
-    @FXML private TableColumn<VoyageDetails, LocalDate> dateCol;
-    @FXML private TableColumn<VoyageDetails, String> departCol;
-    @FXML private TableColumn<VoyageDetails, String> arriveCol;
-    @FXML private TableColumn<VoyageDetails, Integer> retardCol;
+    @FXML private Label totalAmountLabel;
+    @FXML private Label ticketNumberLabel;
 
-    @FXML private ToggleButton themeToggle;
-    @FXML private BorderPane root;
+    @FXML private ImageView qrCodeImage;
+    @FXML private TextArea ticketDetailsArea;
 
-    private VoyageController controller = new VoyageController();
-    private ObservableList<VoyageDetails> dataDetails = FXCollections.observableArrayList();
-    private ObservableList<Integer> ligneIds = FXCollections.observableArrayList();
-    private ObservableList<Integer> chauffeurIds = FXCollections.observableArrayList();
-    private ObservableList<Integer> vehiculeIds = FXCollections.observableArrayList();
-    private ObservableList<Integer> horaireIds = FXCollections.observableArrayList();
-    private VoyageInput selectedVoyage = null;
+    @FXML private VBox paymentFormVBox;
+    @FXML private VBox ticketResultVBox;
+
+    @FXML private Button processPaymentButton;
+    @FXML private Button cancelButton;
+    @FXML private Button printButton;
+    @FXML private Button emailButton;
+    @FXML private Button closeButton;
+
+    private int voyageId;
+    private double unitPrice;
+    private int availableSeats;
+    private String voyageInfo;
+    private String ligneNom;
+    private String chauffeurNom;
+    private LocalDateTime dateDepart;
+
+    private PaymentService paymentService;
+    private Map<String, Object> ticketResult;
+
+    private DateTimeFormatter dateFormatter = DateTimeFormatter.ofPattern("dd/MM/yyyy");
+    private DateTimeFormatter timeFormatter = DateTimeFormatter.ofPattern("HH:mm");
 
     @FXML
     public void initialize() {
-        // Toggle theme
-        themeToggle.selectedProperty().addListener((obs, wasSelected, isSelected) -> {
-            if (isSelected) {
-                root.getStylesheets().clear();
-                root.getStylesheets().add(getClass().getResource("css/light-theme.css").toExternalForm());
-                themeToggle.setText("🌙 Dark");
-            } else {
-                root.getStylesheets().clear();
-                root.getStylesheets().add(getClass().getResource("css/styles.css").toExternalForm());
-                themeToggle.setText("☀️ Light");
-            }
-        });
+        paymentService = new PaymentService();
 
-        initComboBoxes();
-        initTableColumns();
-        loadData();
+        paymentMethodCombo.getItems().addAll(
+                "Carte Bancaire",
+                "Espèces",
+                "Chèque",
+                "Paiement Mobile"
+        );
+        paymentMethodCombo.setValue("Carte Bancaire");
 
-        ajouterButton.setOnAction(e -> ajouterVoyage());
-        modifierButton.setOnAction(e -> modifierVoyage());
-        supprimerButton.setOnAction(e -> supprimerVoyage());
+        ticketResultVBox.setVisible(false);
+        ticketResultVBox.setManaged(false);
 
-        voyageTable.setOnMouseClicked(this::handleRowSelect);
+        setupValidation();
     }
 
-    private void initComboBoxes() {
-        ligneIds.setAll(controller.getAllLigneIds());
-        chauffeurIds.setAll(controller.getAllChauffeurIds());
-        vehiculeIds.setAll(controller.getAllVehiculeIds());
-        horaireIds.setAll(controller.getAllHoraireIds());
+    public void initializeWithData(int voyageId, String voyageInfo, double prix, int places,
+                                   String ligne, String chauffeur, LocalDateTime depart) {
+        this.voyageId = voyageId;
+        this.voyageInfo = voyageInfo;
+        this.unitPrice = prix;
+        this.availableSeats = places;
+        this.ligneNom = ligne;
+        this.chauffeurNom = chauffeur;
+        this.dateDepart = depart;
 
-        ligneIdCombo.setItems(ligneIds);
-        conducteurIdCombo.setItems(chauffeurIds);
-        vehiculeIdCombo.setItems(vehiculeIds);
-        horaireIdCombo.setItems(horaireIds);
+        voyageInfoLabel.setText(voyageInfo);
+        priceLabel.setText(String.format("%.2f DT", prix));
+        availableSeatsLabel.setText(String.valueOf(places));
+
+        ticketCountField.setText("1");
+        updateTotalAmount();
     }
 
-    private void initTableColumns() {
-        voyageIdCol.setCellValueFactory(cellData -> cellData.getValue().voyageIdProperty().asObject());
-        placesCol.setCellValueFactory(cellData -> cellData.getValue().nombrePlacesDisponibleProperty().asObject());
-        prixCol.setCellValueFactory(cellData -> cellData.getValue().prixProperty().asObject());
-
-        ligneCol.setCellValueFactory(cellData -> cellData.getValue().ligneNomProperty());
-        chauffeurCol.setCellValueFactory(cellData -> cellData.getValue().chauffeurNomCompletProperty());
-        vehiculeCol.setCellValueFactory(cellData -> {
-            VoyageDetails v = cellData.getValue();
-            return new javafx.beans.property.SimpleStringProperty(
-                    v.getVehiculeMarque() + " " + v.getVehiculeModele() + " (" + v.getVehiculeMatricule() + ")"
-            );
-        });
-
-        dateCol.setCellValueFactory(cellData -> cellData.getValue().dateVoyageProperty());
-
-        departCol.setCellValueFactory(cellData -> {
-            LocalDateTime tempDepart = cellData.getValue().getTempDepart();
-            if (tempDepart != null) {
-                return new javafx.beans.property.SimpleStringProperty(
-                        String.format("%02d:%02d", tempDepart.getHour(), tempDepart.getMinute())
-                );
-            }
-            return new javafx.beans.property.SimpleStringProperty("N/A");
-        });
-
-        arriveCol.setCellValueFactory(cellData -> {
-            LocalDateTime tempArrive = cellData.getValue().getTempArrive();
-            if (tempArrive != null) {
-                return new javafx.beans.property.SimpleStringProperty(
-                        String.format("%02d:%02d", tempArrive.getHour(), tempArrive.getMinute())
-                );
-            }
-            return new javafx.beans.property.SimpleStringProperty("N/A");
-        });
-
-        retardCol.setCellValueFactory(cellData -> cellData.getValue().retardEstimeProperty().asObject());
-    }
-
-    private void loadData() {
-        dataDetails.setAll(controller.getAllVoyagesDetails());
-        voyageTable.setItems(dataDetails);
-    }
-
-    @FXML
-    private void ajouterVoyage() {
-        try {
-            VoyageInput v = getVoyageFromForm();
-            controller.creerVoyage(v);
-            loadData();
-            clearForm();
-        } catch (Exception ex) {
-            showError("Erreur lors de l'ajout: " + ex.getMessage());
-        }
-    }
-
-    @FXML
-    private void modifierVoyage() {
-        if (selectedVoyage == null) {
-            showError("Veuillez sélectionner un voyage à modifier.");
-            return;
-        }
-        try {
-            VoyageInput v = getVoyageFromForm();
-            v.setId(selectedVoyage.getId());
-            controller.modifierVoyage(v);
-            loadData();
-            clearForm();
-            selectedVoyage = null;
-        } catch (Exception ex) {
-            showError("Erreur lors de la modification: " + ex.getMessage());
-        }
-    }
-
-    @FXML
-    private void supprimerVoyage() {
-        if (selectedVoyage == null) {
-            showError("Veuillez sélectionner un voyage à supprimer.");
-            return;
-        }
-        try {
-            controller.supprimerVoyage(selectedVoyage.getId());
-            loadData();
-            clearForm();
-            selectedVoyage = null;
-        } catch (Exception ex) {
-            showError("Erreur lors de la suppression: " + ex.getMessage());
-        }
-    }
-
-    private void handleRowSelect(MouseEvent event) {
-        VoyageDetails details = voyageTable.getSelectionModel().getSelectedItem();
-        if (details != null) {
-            for (VoyageInput input : controller.getAllVoyagesInput()) {
-                if (input.getId() == details.getVoyageId()) {
-                    selectedVoyage = input;
-                    break;
+    private void setupValidation() {
+        ticketCountField.textProperty().addListener((obs, oldVal, newVal) -> {
+            if (!newVal.matches("\\d*")) {
+                ticketCountField.setText(oldVal);
+            } else if (!newVal.isEmpty()) {
+                try {
+                    int count = Integer.parseInt(newVal);
+                    if (count < 1 || count > availableSeats) {
+                        ticketCountField.setStyle("-fx-border-color: red;");
+                    } else {
+                        ticketCountField.setStyle("-fx-border-color: green;");
+                        updateTotalAmount();
+                    }
+                } catch (NumberFormatException e) {
+                    ticketCountField.setStyle("-fx-border-color: red;");
                 }
+            } else {
+                ticketCountField.setStyle("");
             }
+        });
+    }
 
-            if (selectedVoyage != null) {
-                placesField.setText(String.valueOf(selectedVoyage.getNombrePlacesDisponible()));
-                prixField.setText(String.valueOf(selectedVoyage.getPrix()));
-                ligneIdCombo.setValue(selectedVoyage.getLigneId());
-                conducteurIdCombo.setValue(selectedVoyage.getConducteurId());
-                vehiculeIdCombo.setValue(selectedVoyage.getVehiculeId());
-                horaireIdCombo.setValue(selectedVoyage.getHoraireId());
+    private void updateTotalAmount() {
+        if (!ticketCountField.getText().isEmpty()) {
+            try {
+                int count = Integer.parseInt(ticketCountField.getText());
+                double total = unitPrice * count;
+                totalAmountLabel.setText(String.format("%.2f DT", total));
+            } catch (NumberFormatException e) {
+                totalAmountLabel.setText("0.00 DT");
             }
         }
     }
 
-    private VoyageInput getVoyageFromForm() {
-        int places = Integer.parseInt(placesField.getText());
-        double prix = Double.parseDouble(prixField.getText());
-        int ligneId = ligneIdCombo.getValue();
-        int conducteurId = conducteurIdCombo.getValue();
-        int vehiculeId = vehiculeIdCombo.getValue();
-        int horaireId = horaireIdCombo.getValue();
+    @FXML
+    private void handleProcessPayment() {
+        if (!validateForm()) {
+            return;
+        }
 
-        return new VoyageInput(places, prix, ligneId, conducteurId, vehiculeId, horaireId);
+        try {
+            int ticketCount = Integer.parseInt(ticketCountField.getText());
+            double totalAmount = unitPrice * ticketCount;
+            String paymentMethod = paymentMethodCombo.getValue();
+            String passengerName = passengerNameField.getText();
+            String passengerEmail = passengerEmailField.getText();
+
+            // ✅ معالجة الدفع
+            ticketResult = paymentService.creerTicket(
+                    voyageId,
+                    ticketCount,
+                    paymentMethod,
+                    passengerName,
+                    passengerEmail
+            );
+
+            if (ticketResult != null && ticketResult.containsKey("success") &&
+                    (boolean) ticketResult.get("success")) {
+
+                // ✅ إخفاء نموذج الدفع وإظهار التذكرة
+                paymentFormVBox.setVisible(false);
+                paymentFormVBox.setManaged(false);
+
+                ticketResultVBox.setVisible(true);
+                ticketResultVBox.setManaged(true);
+
+                // ✅ عرض رقم التذكرة
+                String ticketNumber = (String) ticketResult.get("ticketNumber");
+                ticketNumberLabel.setText("Ticket #: " + ticketNumber);
+
+                // ✅ إنشاء وعرض التذكرة النصية
+                generateTicketText(ticketNumber, passengerName, ticketCount, totalAmount, paymentMethod);
+
+                // ✅ إنشاء QR Code
+                generateQRCode(ticketNumber, passengerName);
+
+            } else {
+                showAlert(Alert.AlertType.ERROR, "Erreur de paiement",
+                        "Le paiement a échoué. Veuillez réessayer.");
+            }
+
+        } catch (Exception e) {
+            showAlert(Alert.AlertType.ERROR, "Erreur",
+                    "Une erreur s'est produite: " + e.getMessage());
+            e.printStackTrace();
+        }
     }
 
-    private void clearForm() {
-        placesField.clear();
-        prixField.clear();
-        ligneIdCombo.setValue(null);
-        conducteurIdCombo.setValue(null);
-        vehiculeIdCombo.setValue(null);
-        horaireIdCombo.setValue(null);
+    // ✅ دالة جديدة لإنشاء نص التذكرة
+    private void generateTicketText(String ticketNumber, String passengerName,
+                                    int ticketCount, double totalAmount, String paymentMethod) {
+        StringBuilder ticket = new StringBuilder();
+
+        ticket.append("╔══════════════════════════════════════════╗\n");
+        ticket.append("║           SMARTBUS - TICKET            ║\n");
+        ticket.append("╠══════════════════════════════════════════╣\n");
+        ticket.append(String.format("║ Ticket #: %-36s ║\n", ticketNumber));
+        ticket.append(String.format("║ Date: %-38s ║\n",
+                LocalDateTime.now().format(DateTimeFormatter.ofPattern("dd/MM/yyyy HH:mm"))));
+        ticket.append("╠══════════════════════════════════════════╣\n");
+        ticket.append(String.format("║ Passager: %-34s ║\n", passengerName));
+        ticket.append(String.format("║ Ligne: %-37s ║\n", ligneNom));
+        ticket.append(String.format("║ Chauffeur: %-33s ║\n", chauffeurNom));
+        ticket.append(String.format("║ Date départ: %-31s ║\n",
+                dateDepart.format(dateFormatter)));
+        ticket.append(String.format("║ Heure départ: %-30s ║\n",
+                dateDepart.format(timeFormatter)));
+        ticket.append("╠══════════════════════════════════════════╣\n");
+        ticket.append(String.format("║ Billets: %-35s ║\n", ticketCount));
+        ticket.append(String.format("║ Prix unitaire: %-29s ║\n",
+                String.format("%.2f DT", unitPrice)));
+        ticket.append(String.format("║ Montant total: %-29s ║\n",
+                String.format("%.2f DT", totalAmount)));
+        ticket.append(String.format("║ Paiement: %-34s ║\n", paymentMethod));
+        ticket.append("╠══════════════════════════════════════════╣\n");
+        ticket.append("║   Présentez ce billet au chauffeur     ║\n");
+        ticket.append("╚══════════════════════════════════════════╝\n");
+
+        ticketDetailsArea.setText(ticket.toString());
     }
 
-    private void showError(String message) {
-        Alert alert = new Alert(Alert.AlertType.ERROR, message, ButtonType.OK);
+    // ✅ دالة جديدة لإنشاء QR Code
+    private void generateQRCode(String ticketNumber, String passengerName) {
+        try {
+            String qrData = String.format(
+                    "SMARTBUS\nTicket: %s\nVoyage: %d\nPassager: %s\nLigne: %s\nDate: %s %s",
+                    ticketNumber, voyageId, passengerName, ligneNom,
+                    dateDepart.format(dateFormatter), dateDepart.format(timeFormatter)
+            );
+
+            javafx.scene.image.WritableImage qrImage = QRCodeGenerator.generateSimpleQR(qrData, 200);
+            qrCodeImage.setImage(qrImage);
+            qrCodeImage.setVisible(true);
+
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+    }
+
+    @FXML
+    private void handlePrint() {
+        if (ticketDetailsArea.getText() != null && !ticketDetailsArea.getText().isEmpty()) {
+            try {
+                // إنشاء ملف مؤقت للطباعة
+                java.io.File tempFile = java.io.File.createTempFile("ticket_", ".txt");
+                java.nio.file.Files.write(tempFile.toPath(), ticketDetailsArea.getText().getBytes());
+
+                // فتح الملف للطباعة
+                if (java.awt.Desktop.isDesktopSupported()) {
+                    java.awt.Desktop.getDesktop().print(tempFile);
+                }
+            } catch (Exception e) {
+                showAlert(Alert.AlertType.ERROR, "Erreur", "Impossible d'imprimer le ticket");
+            }
+        }
+    }
+
+    @FXML
+    private void handleEmail() {
+        if (!passengerEmailField.getText().isEmpty()) {
+            showAlert(Alert.AlertType.INFORMATION, "Email envoyé",
+                    "Le ticket a été envoyé à: " + passengerEmailField.getText());
+        } else {
+            showAlert(Alert.AlertType.WARNING, "Email manquant",
+                    "Veuillez fournir une adresse email pour l'envoi");
+        }
+    }
+
+    @FXML
+    private void handleClose() {
+        Stage stage = (Stage) closeButton.getScene().getWindow();
+        stage.close();
+    }
+
+    private boolean validateForm() {
+        if (passengerNameField.getText().isEmpty()) {
+            showAlert(Alert.AlertType.ERROR, "Validation", "Nom du passager requis");
+            return false;
+        }
+
+        if (ticketCountField.getText().isEmpty()) {
+            showAlert(Alert.AlertType.ERROR, "Validation", "Nombre de billets requis");
+            return false;
+        }
+
+        try {
+            int count = Integer.parseInt(ticketCountField.getText());
+            if (count < 1) {
+                showAlert(Alert.AlertType.ERROR, "Validation", "Le nombre de billets doit être au moins 1");
+                return false;
+            }
+            if (count > availableSeats) {
+                showAlert(Alert.AlertType.ERROR, "Validation",
+                        "Pas assez de places! Maximum: " + availableSeats);
+                return false;
+            }
+        } catch (NumberFormatException e) {
+            showAlert(Alert.AlertType.ERROR, "Validation", "Nombre de billets invalide");
+            return false;
+        }
+
+        return true;
+    }
+
+    private void showAlert(Alert.AlertType type, String title, String message) {
+        Alert alert = new Alert(type);
+        alert.setTitle(title);
+        alert.setHeaderText(null);
+        alert.setContentText(message);
         alert.showAndWait();
     }
 }

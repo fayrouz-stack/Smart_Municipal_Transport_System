@@ -19,7 +19,7 @@ public class VoyageDetails {
     private ObjectProperty<LocalDateTime> tempArrive;
     private IntegerProperty retardEstime;
 
-    // Constructor
+    // Constructeur
     public VoyageDetails(int voyageId, int nombrePlacesDisponible, double prix,
                          String ligneNom,
                          String chauffeurNom, String chauffeurPrenom,
@@ -73,4 +73,9 @@ public class VoyageDetails {
     public LocalDateTime getTempDepart() { return tempDepart.get(); }
     public LocalDateTime getTempArrive() { return tempArrive.get(); }
     public int getRetardEstime() { return retardEstime.get(); }
+
+    @Override
+    public String toString() {
+        return ligneNom.get() + " - " + dateVoyage.get() + " (" + prix.get() + " DT)";
+    }
 }

@@ -1,0 +1,317 @@
+/*
+   SMARTBUS - Styles spécifiques pour les graphiques
+   Compatible avec les deux thèmes
+*/
+
+/* ===== BAR CHART ===== */
+.bar-chart {
+    -fx-bar-gap: 5;
+    -fx-category-gap: 15;
+}
+
+.bar-chart .chart-bar {
+    -fx-background-radius: 4 4 0 0;
+    -fx-border-radius: 4 4 0 0;
+}
+
+.bar-chart .data0.chart-bar { -fx-bar-fill: #007bff; }
+.bar-chart .data1.chart-bar { -fx-bar-fill: #28a745; }
+.bar-chart .data2.chart-bar { -fx-bar-fill: #ffc107; }
+.bar-chart .data3.chart-bar { -fx-bar-fill: #17a2b8; }
+.bar-chart .data4.chart-bar { -fx-bar-fill: #6c757d; }
+.bar-chart .data5.chart-bar { -fx-bar-fill: #dc3545; }
+.bar-chart .data6.chart-bar { -fx-bar-fill: #fd7e14; }
+.bar-chart .data7.chart-bar { -fx-bar-fill: #6610f2; }
+
+/* ===== LINE CHART ===== */
+.line-chart {
+    -fx-create-symbols: true;
+}
+
+.line-chart .chart-series-line {
+    -fx-stroke-width: 2.5px;
+    -fx-effect: null;
+}
+
+.line-chart .default-color0.chart-series-line { -fx-stroke: #007bff; }
+.line-chart .default-color1.chart-series-line { -fx-stroke: #28a745; }
+.line-chart .default-color2.chart-series-line { -fx-stroke: #ffc107; }
+.line-chart .default-color3.chart-series-line { -fx-stroke: #17a2b8; }
+
+.line-chart .chart-line-symbol {
+    -fx-background-radius: 6px;
+    -fx-padding: 6px;
+}
+
+.line-chart .default-color0.chart-line-symbol { -fx-background-color: #007bff, white; }
+.line-chart .default-color1.chart-line-symbol { -fx-background-color: #28a745, white; }
+.line-chart .default-color2.chart-line-symbol { -fx-background-color: #ffc107, white; }
+.line-chart .default-color3.chart-line-symbol { -fx-background-color: #17a2b8, white; }
+
+/* ===== PIE CHART ===== */
+.pie-chart {
+    -fx-clockwise: true;
+    -fx-pie-label-visible: true;
+    -fx-label-line-length: 10;
+    -fx-start-angle: 90;
+}
+
+.pie-chart .chart-pie-label {
+    -fx-font-size: 11px;
+    -fx-fill: #212529;
+    -fx-font-weight: bold;
+}
+
+.pie-chart .chart-pie-label-line {
+    -fx-stroke: #adb5bd;
+    -fx-stroke-width: 1px;
+}
+
+.pie-chart .default-color0.chart-pie { -fx-pie-color: #007bff; }
+.pie-chart .default-color1.chart-pie { -fx-pie-color: #28a745; }
+.pie-chart .default-color2.chart-pie { -fx-pie-color: #ffc107; }
+.pie-chart .default-color3.chart-pie { -fx-pie-color: #17a2b8; }
+.pie-chart .default-color4.chart-pie { -fx-pie-color: #6c757d; }
+.pie-chart .default-color5.chart-pie { -fx-pie-color: #dc3545; }
+.pie-chart .default-color6.chart-pie { -fx-pie-color: #fd7e14; }
+.pie-chart .default-color7.chart-pie { -fx-pie-color: #6610f2; }
+
+/* ===== AREA CHART ===== */
+.area-chart {
+    -fx-create-symbols: false;
+}
+
+.area-chart .chart-series-area-line {
+    -fx-stroke-width: 2px;
+}
+
+.area-chart .chart-series-area-fill {
+    -fx-opacity: 0.3;
+}
+
+.area-chart .default-color0.chart-series-area-fill { -fx-fill: #007bff; }
+.area-chart .default-color1.chart-series-area-fill { -fx-fill: #28a745; }
+.area-chart .default-color2.chart-series-area-fill { -fx-fill: #ffc107; }
+.area-chart .default-color3.chart-series-area-fill { -fx-fill: #17a2b8; }
+
+/* ===== SCATTER CHART ===== */
+.scatter-chart .chart-symbol {
+    -fx-background-radius: 5px;
+    -fx-padding: 5px;
+}
+
+.scatter-chart .default-color0.chart-symbol { -fx-background-color: #007bff; }
+.scatter-chart .default-color1.chart-symbol { -fx-background-color: #28a745; }
+.scatter-chart .default-color2.chart-symbol { -fx-background-color: #ffc107; }
+.scatter-chart .default-color3.chart-symbol { -fx-background-color: #17a2b8; }
+
+/* ===== BUBBLE CHART ===== */
+.bubble-chart .chart-bubble {
+    -fx-opacity: 0.7;
+}
+
+.bubble-chart .default-color0.chart-bubble { -fx-bubble-fill: #007bff; }
+.bubble-chart .default-color1.chart-bubble { -fx-bubble-fill: #28a745; }
+.bubble-chart .default-color2.chart-bubble { -fx-bubble-fill: #ffc107; }
+.bubble-chart .default-color3.chart-bubble { -fx-bubble-fill: #17a2b8; }
+
+/* ===== STACKED BAR CHART ===== */
+.stacked-bar-chart {
+    -fx-bar-gap: 3;
+    -fx-category-gap: 10;
+}
+
+/* ===== COMMON CHART ELEMENTS ===== */
+.chart-legend {
+    -fx-background-color: transparent;
+    -fx-background-insets: 0;
+    -fx-background-radius: 0;
+    -fx-padding: 10px;
+}
+
+.chart-legend-item {
+    -fx-text-fill: inherit;
+    -fx-padding: 0 10px;
+    -fx-graphic-text-gap: 5px;
+}
+
+.chart-legend-item-symbol {
+    -fx-background-radius: 4px;
+    -fx-padding: 6px;
+}
+
+.axis {
+    -fx-tick-length: 8;
+    -fx-minor-tick-length: 4;
+}
+
+.axis-tick-mark {
+    -fx-stroke: #adb5bd;
+    -fx-stroke-width: 1;
+}
+
+.axis-minor-tick-mark {
+    -fx-stroke: #ced4da;
+    -fx-stroke-width: 1;
+}
+
+/* ===== CHART TITLES ===== */
+.chart-title {
+    -fx-font-size: 16px;
+    -fx-font-weight: bold;
+    -fx-padding: 15px 0 10px 0;
+}
+
+/* ===== AXIS LABELS ===== */
+.axis-label {
+    -fx-font-size: 12px;
+    -fx-font-weight: bold;
+    -fx-padding: 10px 0;
+}
+
+/* ===== TOOLTIP ===== */
+.chart-tooltip {
+    -fx-background-color: rgba(0,0,0,0.8);
+    -fx-text-fill: white;
+    -fx-font-size: 11px;
+    -fx-padding: 8px 12px;
+    -fx-background-radius: 6px;
+}
+
+/* ===== ANIMATIONS ===== */
+.chart .chart-bar {
+    -fx-transition: all 0.3s ease;
+}
+
+.chart .chart-bar:hover {
+    -fx-opacity: 0.8;
+    -fx-bar-fill: #0056b3;
+}
+
+.chart .chart-line-symbol {
+    -fx-transition: all 0.3s ease;
+}
+
+.chart .chart-line-symbol:hover {
+    -fx-scale-x: 1.5;
+    -fx-scale-y: 1.5;
+}
+
+/* ===== DASHBOARD CHARTS ===== */
+.dashboard-chart {
+    -fx-background-color: transparent;
+    -fx-padding: 15px;
+}
+
+.dashboard-chart .chart-content {
+    -fx-padding: 10px;
+}
+
+/* ===== SMALL CHARTS ===== */
+.small-chart {
+    -fx-min-height: 200px;
+    -fx-pref-height: 200px;
+    -fx-max-height: 200px;
+}
+
+.small-chart .chart-title {
+    -fx-font-size: 14px;
+    -fx-padding: 10px 0 5px 0;
+}
+
+.small-chart .axis-label {
+    -fx-font-size: 10px;
+}
+
+.small-chart .chart-legend {
+    -fx-padding: 5px;
+}
+
+/* ===== LARGE CHARTS ===== */
+.large-chart {
+    -fx-min-height: 400px;
+    -fx-pref-height: 400px;
+    -fx-max-height: 400px;
+}
+
+/* ===== CHART GRID ===== */
+.chart-grid {
+    -fx-hgap: 20px;
+    -fx-vgap: 20px;
+    -fx-padding: 20px;
+}
+
+/* ===== CHART CONTAINER ===== */
+.chart-container {
+    -fx-background-color: transparent;
+    -fx-border-color: #e9ecef;
+    -fx-border-width: 1;
+    -fx-border-radius: 8px;
+    -fx-padding: 15px;
+    -fx-background-radius: 8px;
+}
+
+/* ===== CHART ACTIONS ===== */
+.chart-actions {
+    -fx-padding: 10px 0;
+    -fx-spacing: 10px;
+    -fx-alignment: center-right;
+}
+
+.chart-action-button {
+    -fx-background-color: transparent;
+    -fx-text-fill: #6c757d;
+    -fx-padding: 5px 10px;
+    -fx-font-size: 11px;
+}
+
+.chart-action-button:hover {
+    -fx-text-fill: #007bff;
+    -fx-background-color: #e9ecef;
+    -fx-background-radius: 4px;
+}
+
+/* ===== CHART STATUS ===== */
+.chart-status {
+    -fx-font-size: 11px;
+    -fx-text-fill: #6c757d;
+    -fx-padding: 5px 10px;
+    -fx-background-color: #f8f9fa;
+    -fx-background-radius: 4px;
+}
+
+/* ===== CHART LOADING ===== */
+.chart-loading {
+    -fx-background-color: rgba(255,255,255,0.8);
+    -fx-alignment: center;
+}
+
+.chart-loading .label {
+    -fx-text-fill: #6c757d;
+    -fx-font-size: 12px;
+    -fx-padding: 10px;
+}
+
+/* ===== CHART EMPTY ===== */
+.chart-empty {
+    -fx-alignment: center;
+    -fx-padding: 50px;
+}
+
+.chart-empty .label {
+    -fx-text-fill: #adb5bd;
+    -fx-font-size: 14px;
+    -fx-font-style: italic;
+}
+
+/* ===== CHART ERROR ===== */
+.chart-error {
+    -fx-alignment: center;
+    -fx-padding: 50px;
+}
+
+.chart-error .label {
+    -fx-text-fill: #dc3545;
+    -fx-font-size: 14px;
+    -fx-font-weight: bold;
+}

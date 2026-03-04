@@ -1,0 +1,155 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.chart.*?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.geometry.Insets?>
+
+<BorderPane fx:id="root"
+            xmlns="http://javafx.com/javafx/17"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="alternate.smartbus.ui.EnhancedVoyageViewController"
+            stylesheets="@../css/styles.css">
+
+    <top>
+        <VBox spacing="0">
+            <!-- Header -->
+            <HBox styleClass="header" alignment="CENTER_LEFT" spacing="20">
+                <padding>
+                    <Insets top="20" right="30" bottom="20" left="30"/>
+                </padding>
+
+                <Label text="🚌 SMARTBUS" styleClass="header-title"/>
+                <Label text="Système de Gestion des Voyages" styleClass="header-subtitle"/>
+
+                <Region HBox.hgrow="ALWAYS"/>
+
+                <ToggleButton fx:id="themeToggle" text="☀️ Light" styleClass="theme-toggle"/>
+                <Button text="👤 Admin" styleClass="btn-secondary"/>
+            </HBox>
+
+            <!-- Search Bar -->
+            <HBox styleClass="search-section" spacing="15" alignment="CENTER_LEFT">
+                <padding>
+                    <Insets left="30" right="30" top="15" bottom="15"/>
+                </padding>
+
+                <Label text="🔍" styleClass="search-icon"/>
+                <TextField fx:id="searchField" promptText="Rechercher un voyage..." prefWidth="300" styleClass="search-field"/>
+                <ComboBox fx:id="searchCriteriaCombo" prefWidth="150" promptText="Critère"/>
+                <ComboBox fx:id="sortCombo" prefWidth="180" promptText="Trier par"/>
+                <Region HBox.hgrow="ALWAYS"/>
+                <Button text="Rechercher" styleClass="btn-primary" fx:id="searchBtn"/>
+                <Button text="Réinitialiser" styleClass="btn-secondary" fx:id="resetBtn"/>
+            </HBox>
+        </VBox>
+    </top>
+
+    <!-- CENTER: Contenu principal -->
+    <center>
+        <SplitPane dividerPositions="0.35" orientation="VERTICAL">
+            <!-- Haut: Statistiques rapides et graphiques -->
+            <VBox spacing="20" styleClass="card">
+                <padding>
+                    <Insets top="20" right="20" bottom="20" left="20"/>
+                </padding>
+
+                <!-- 1. Titre -->
+                <HBox alignment="CENTER_LEFT" spacing="15">
+                    <Label text="📈 Tableau de Bord" styleClass="card-title"/>
+                    <Region HBox.hgrow="ALWAYS"/>
+                    <Label text="Mise à jour en temps réel" style="-fx-background-color: #17a2b8; -fx-text-fill: white; -fx-padding: 4 8; -fx-background-radius: 12;"/>
+                </HBox>
+
+                <!-- ========================================= -->
+                <!-- 2. GridPane des statistiques - METS LE ICI -->
+                <!-- ========================================= -->
+                <GridPane hgap="20" vgap="15">
+                    <columnConstraints>
+                        <ColumnConstraints percentWidth="20"/>
+                        <ColumnConstraints percentWidth="20"/>
+                        <ColumnConstraints percentWidth="20"/>
+                        <ColumnConstraints percentWidth="20"/>
+                        <ColumnConstraints percentWidth="20"/>
+                    </columnConstraints>
+
+                    <!-- Total voyages -->
+                    <VBox styleClass="stat-card" GridPane.columnIndex="0" GridPane.rowIndex="0" alignment="CENTER" spacing="5">
+                        <Label text="🚍" styleClass="stat-icon"/>
+                        <Label text="Total Voyages" styleClass="stat-label"/>
+                        <Label fx:id="totalVoyagesLabel" text="0" styleClass="stat-value"/>
+                    </VBox>
+
+                    <!-- Places disponibles -->
+                    <VBox styleClass="stat-card" GridPane.columnIndex="1" GridPane.rowIndex="0" alignment="CENTER" spacing="5">
+                        <Label text="💺" styleClass="stat-icon"/>
+                        <Label text="Places" styleClass="stat-label"/>
+                        <Label fx:id="availableSeatsLabel" text="0" styleClass="stat-value"/>
+                    </VBox>
+
+                    <!-- Aujourd'hui -->
+                    <VBox styleClass="stat-card" GridPane.columnIndex="2" GridPane.rowIndex="0" alignment="CENTER" spacing="5">
+                        <Label text="📅" styleClass="stat-icon"/>
+                        <Label text="Aujourd'hui" styleClass="stat-label"/>
+                        <Label fx:id="todayVoyagesLabel" text="0" styleClass="stat-value"/>
+                    </VBox>
+
+                    <!-- Taux d'occupation -->
+                    <VBox styleClass="stat-card" GridPane.columnIndex="3" GridPane.rowIndex="0" alignment="CENTER" spacing="5">
+                        <Label text="📊" styleClass="stat-icon"/>
+                        <Label text="Occupation" styleClass="stat-label"/>
+                        <Label fx:id="occupancyRateLabel" text="0%" styleClass="stat-value"/>
+                    </VBox>
+
+                    <!-- Revenus -->
+                    <VBox styleClass="stat-card" GridPane.columnIndex="4" GridPane.rowIndex="0" alignment="CENTER" spacing="5">
+                        <Label text="💰" styleClass="stat-icon"/>
+                        <Label text="Revenus" styleClass="stat-label"/>
+                        <Label fx:id="totalRevenueLabel" text="0 DT" styleClass="stat-value"/>
+                    </VBox>
+                </GridPane>
+                <!-- ========================================= -->
+
+                <!-- 3. Graphiques -->
+                <HBox spacing="20" alignment="CENTER">
+                    <VBox spacing="10" HBox.hgrow="ALWAYS">
+                        <Label text="Voyages par ligne" style="-fx-text-fill: white; -fx-font-weight: bold;"/>
+                        <BarChart fx:id="voyagesByLineChart" prefHeight="250" prefWidth="400">
+                            <xAxis>
+                                <CategoryAxis side="BOTTOM"/>
+                            </xAxis>
+                            <yAxis>
+                                <NumberAxis side="LEFT"/>
+                            </yAxis>
+                        </BarChart>
+                    </VBox>
+
+                    <VBox spacing="10" HBox.hgrow="ALWAYS">
+                        <Label text="Répartition des places" style="-fx-text-fill: white; -fx-font-weight: bold;"/>
+                        <PieChart fx:id="occupancyPieChart" prefHeight="250" prefWidth="400"/>
+                    </VBox>
+                </HBox>
+
+            </VBox>
+
+            <!-- Bas: Tableau des voyages -->
+            <SplitPane dividerPositions="0.7">
+                <!-- ... reste du code ... -->
+            </SplitPane>
+        </SplitPane>
+    </center>
+    <bottom>
+        <HBox styleClass="status-bar" alignment="CENTER_LEFT" spacing="20">
+            <padding>
+                <Insets left="30" right="30" top="8" bottom="8"/>
+            </padding>
+            <Label text="© 2024 SmartBus" styleClass="status-label"/>
+            <Region HBox.hgrow="ALWAYS"/>
+            <Label text="Statut:" styleClass="status-label"/>
+            <Label fx:id="connectionStatus" text="Connecté" styleClass="status-value"/>
+            <Label fx:id="lastUpdateLabel" text="Maintenant" styleClass="status-label"/>
+        </HBox>
+    </bottom>
+
+</BorderPane>

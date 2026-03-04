@@ -5,30 +5,35 @@ public class VoyageInput {
     private int nombrePlacesDisponible;
     private double prix;
     private int ligneId;
-    private int conducteurId;
+    private String chauffeurNom;
+    private String chauffeurPrenom;
     private int vehiculeId;
     private int horaireId;
 
-    // Constructor without ID
+    // Constructeur sans ID
     public VoyageInput(int nombrePlacesDisponible, double prix, int ligneId,
-                       int conducteurId, int vehiculeId, int horaireId) {
+                       String chauffeurNom, String chauffeurPrenom,
+                       int vehiculeId, int horaireId) {
         this.id = 0;
         this.nombrePlacesDisponible = nombrePlacesDisponible;
         this.prix = prix;
         this.ligneId = ligneId;
-        this.conducteurId = conducteurId;
+        this.chauffeurNom = chauffeurNom;
+        this.chauffeurPrenom = chauffeurPrenom;
         this.vehiculeId = vehiculeId;
         this.horaireId = horaireId;
     }
 
-    // Constructor with ID
+    // Constructeur avec ID
     public VoyageInput(int id, int nombrePlacesDisponible, double prix, int ligneId,
-                       int conducteurId, int vehiculeId, int horaireId) {
+                       String chauffeurNom, String chauffeurPrenom,
+                       int vehiculeId, int horaireId) {
         this.id = id;
         this.nombrePlacesDisponible = nombrePlacesDisponible;
         this.prix = prix;
         this.ligneId = ligneId;
-        this.conducteurId = conducteurId;
+        this.chauffeurNom = chauffeurNom;
+        this.chauffeurPrenom = chauffeurPrenom;
         this.vehiculeId = vehiculeId;
         this.horaireId = horaireId;
     }
@@ -38,7 +43,9 @@ public class VoyageInput {
     public void setId(int id) { this.id = id; }
 
     public int getNombrePlacesDisponible() { return nombrePlacesDisponible; }
-    public void setNombrePlacesDisponible(int nombrePlacesDisponible) { this.nombrePlacesDisponible = nombrePlacesDisponible; }
+    public void setNombrePlacesDisponible(int nombrePlacesDisponible) {
+        this.nombrePlacesDisponible = nombrePlacesDisponible;
+    }
 
     public double getPrix() { return prix; }
     public void setPrix(double prix) { this.prix = prix; }
@@ -46,12 +53,21 @@ public class VoyageInput {
     public int getLigneId() { return ligneId; }
     public void setLigneId(int ligneId) { this.ligneId = ligneId; }
 
-    public int getConducteurId() { return conducteurId; }
-    public void setConducteurId(int conducteurId) { this.conducteurId = conducteurId; }
+    public String getChauffeurNom() { return chauffeurNom; }
+    public void setChauffeurNom(String chauffeurNom) { this.chauffeurNom = chauffeurNom; }
+
+    public String getChauffeurPrenom() { return chauffeurPrenom; }
+    public void setChauffeurPrenom(String chauffeurPrenom) { this.chauffeurPrenom = chauffeurPrenom; }
 
     public int getVehiculeId() { return vehiculeId; }
     public void setVehiculeId(int vehiculeId) { this.vehiculeId = vehiculeId; }
 
     public int getHoraireId() { return horaireId; }
     public void setHoraireId(int horaireId) { this.horaireId = horaireId; }
+
+    @Override
+    public String toString() {
+        return "Voyage [ID=" + id + ", Places=" + nombrePlacesDisponible +
+                ", Prix=" + prix + " DT]";
+    }
 }

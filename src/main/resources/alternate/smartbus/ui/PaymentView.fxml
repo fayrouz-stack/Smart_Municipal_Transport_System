@@ -1,0 +1,106 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.Insets?>
+<?import javafx.collections.FXCollections?>
+
+<DialogPane xmlns="http://javafx.com/javafx/17"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="alternate.smartbus.ui.PaymentViewController"
+            prefWidth="600" prefHeight="500">
+
+    <content>
+        <VBox spacing="20" style="-fx-padding: 25;">
+
+            <!-- ✅ Formulaire de paiement -->
+            <VBox fx:id="paymentFormVBox" spacing="15" visible="true" managed="true">
+
+                <!-- En-tête -->
+                <Label fx:id="voyageInfoLabel" style="-fx-font-size: 18px; -fx-font-weight: bold; -fx-text-fill: #2c3e50; -fx-wrap-text: true;"/>
+
+                <Separator/>
+
+                <!-- Grille de saisie -->
+                <GridPane hgap="15" vgap="15">
+                    <columnConstraints>
+                        <ColumnConstraints percentWidth="30"/>
+                        <ColumnConstraints percentWidth="70"/>
+                    </columnConstraints>
+
+                    <!-- Passager -->
+                    <Label text="👤 Passager:" style="-fx-font-weight: bold;" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+                    <TextField fx:id="passengerNameField" promptText="Nom complet du passager" GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+
+                    <!-- Email -->
+                    <Label text="📧 Email:" style="-fx-font-weight: bold;" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+                    <TextField fx:id="passengerEmailField" promptText="email@example.com (optionnel)" GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+
+                    <!-- Nombre de billets -->
+                    <Label text="🎫 Billets:" style="-fx-font-weight: bold;" GridPane.rowIndex="2" GridPane.columnIndex="0"/>
+                    <TextField fx:id="ticketCountField" text="1" GridPane.rowIndex="2" GridPane.columnIndex="1"/>
+
+                    <!-- Méthode de paiement -->
+                    <Label text="💳 Méthode:" style="-fx-font-weight: bold;" GridPane.rowIndex="3" GridPane.columnIndex="0"/>
+                    <ComboBox fx:id="paymentMethodCombo" prefWidth="300" GridPane.rowIndex="3" GridPane.columnIndex="1">
+                        <items>
+                            <FXCollections fx:factory="observableArrayList">
+                                <!-- ✅ IMPORTANT: Espace avant /> -->
+                                <String fx:value="Carte Bancaire" />
+                                <String fx:value="Espèces" />
+                                <String fx:value="Chèque" />
+                                <String fx:value="Paiement Mobile" />
+                            </FXCollections>
+                        </items>
+                    </ComboBox>
+
+                    <!-- Prix unitaire -->
+                    <Label text="💰 Prix unitaire:" style="-fx-font-weight: bold;" GridPane.rowIndex="4" GridPane.columnIndex="0"/>
+                    <Label fx:id="priceLabel" text="0.00 DT" style="-fx-font-size: 14px;" GridPane.rowIndex="4" GridPane.columnIndex="1"/>
+
+                    <!-- Places disponibles -->
+                    <Label text="🪑 Places disponibles:" style="-fx-font-weight: bold;" GridPane.rowIndex="5" GridPane.columnIndex="0"/>
+                    <Label fx:id="availableSeatsLabel" text="0" style="-fx-font-size: 14px;" GridPane.rowIndex="5" GridPane.columnIndex="1"/>
+
+                    <!-- Total -->
+                    <Label text="💵 Total:" style="-fx-font-weight: bold; -fx-font-size: 16px;" GridPane.rowIndex="6" GridPane.columnIndex="0"/>
+                    <Label fx:id="totalAmountLabel" text="0.00 DT" style="-fx-font-size: 18px; -fx-font-weight: bold; -fx-text-fill: #27ae60;" GridPane.rowIndex="6" GridPane.columnIndex="1"/>
+                </GridPane>
+
+                <Separator/>
+
+                <!-- Boutons -->
+                <HBox spacing="15" alignment="CENTER_RIGHT">
+                    <Button fx:id="processPaymentButton" text="💳 Payer" styleClass="btn-success" prefWidth="120" prefHeight="35"/>
+                    <Button fx:id="cancelButton" text="❌ Annuler" styleClass="btn-secondary" prefWidth="120" prefHeight="35" onAction="#handleClose"/>
+                </HBox>
+            </VBox>
+
+            <!-- ✅ Résultat du paiement (Ticket) -->
+            <VBox fx:id="ticketResultVBox" spacing="20" visible="false" managed="false">
+
+                <HBox alignment="CENTER_LEFT" spacing="15">
+                    <Label text="✅" style="-fx-font-size: 32px;"/>
+                    <VBox>
+                        <Label text="Paiement réussi!" style="-fx-font-size: 20px; -fx-font-weight: bold; -fx-text-fill: #27ae60;"/>
+                        <Label fx:id="ticketNumberLabel" style="-fx-font-size: 14px; -fx-text-fill: #34495e;"/>
+                    </VBox>
+                </HBox>
+
+                <Separator/>
+
+                <!-- Détails du ticket -->
+                <TextArea fx:id="ticketDetailsArea" editable="false" wrapText="true" prefRowCount="12"
+                          style="-fx-font-family: 'Courier New', monospace; -fx-font-size: 12px; -fx-background-color: #f8f9fa;"/>
+
+                <!-- Boutons d'action -->
+                <HBox spacing="15" alignment="CENTER">
+                    <Button fx:id="printButton" text="🖨️ Imprimer" styleClass="btn-secondary" prefWidth="120" onAction="#handlePrint"/>
+                    <Button fx:id="emailButton" text="📧 Envoyer" styleClass="btn-primary" prefWidth="120" onAction="#handleEmail"/>
+                    <Button fx:id="closeButton" text="✓ Terminer" styleClass="btn-success" prefWidth="120" onAction="#handleClose"/>
+                </HBox>
+            </VBox>
+        </VBox>
+    </content>
+
+</DialogPane>

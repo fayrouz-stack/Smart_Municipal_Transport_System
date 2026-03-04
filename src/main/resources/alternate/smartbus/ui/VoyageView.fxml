@@ -2,101 +2,165 @@
 
 <?import javafx.scene.control.*?>
 <?import javafx.scene.layout.*?>
+<?import javafx.scene.chart.*?>
+<?import javafx.scene.image.ImageView?>
 <?import javafx.geometry.Insets?>
 
 <BorderPane fx:id="root"
             xmlns="http://javafx.com/javafx/17"
             xmlns:fx="http://javafx.com/fxml/1"
-            fx:controller="alternate.smartbus.ui.VoyageViewController"
-            stylesheets="@css/styles.css"
-            style="-fx-background-color: #1e1e2f;">
+            fx:controller="alternate.smartbus.ui.EnhancedVoyageViewController"
+            stylesheets="@css/styles.css">
 
-    <!-- Top: Title + Toggle -->
+    <!-- Top: Title and Search -->
     <top>
-        <HBox alignment="CENTER_LEFT" spacing="10">
-            <padding>
-                <Insets top="20" right="20" bottom="20" left="20"/>
-            </padding>
-            <Label text="🚌 Gestion des Voyages"
-                   style="-fx-font-size: 28px; -fx-font-weight: bold; -fx-text-fill: #f0f0f0;"/>
-            <ToggleButton fx:id="themeToggle" text="☀️ Light"/>
-        </HBox>
+        <VBox spacing="10" style="-fx-background-color: #2c3e50;">
+            <HBox alignment="CENTER_LEFT" spacing="20" style="-fx-padding: 15;">
+                <Label text="🚌 SMARTBUS - Système de Gestion des Voyages"
+                       style="-fx-font-size: 24px; -fx-font-weight: bold; -fx-text-fill: white;"/>
+
+                <HBox spacing="10" alignment="CENTER_RIGHT" HBox.hgrow="ALWAYS">
+                    <TextField fx:id="rechercheField" promptText="Rechercher..."
+                               prefWidth="200"/>
+                    <ComboBox fx:id="critereRechercheCombo" prefWidth="120">
+                        <items>
+                            <FXCollections fx:factory="observableArrayList">
+                                <String fx:value="Tous"/>
+                                <String fx:value="Ligne"/>
+                                <String fx:value="Chauffeur"/>
+                                <String fx:value="Véhicule"/>
+                                <String fx:value="Date"/>
+                            </FXCollections>
+                        </items>
+                    </ComboBox>
+                    <Button text="🔍 Rechercher" styleClass="btn btn-info"/>
+
+                    <ComboBox fx:id="critereTriCombo" prefWidth="150">
+                        <items>
+                            <FXCollections fx:factory="observableArrayList">
+                                <String fx:value="Prix (Croissant)"/>
+                                <String fx:value="Prix (Décroissant)"/>
+                                <String fx:value="Date (Proches)"/>
+                                <String fx:value="Places disponibles"/>
+                            </FXCollections>
+                        </items>
+                    </ComboBox>
+                    <Button text="Trier" styleClass="btn btn-secondary"/>
+                </HBox>
+            </HBox>
+        </VBox>
     </top>
 
-    <!-- Left: Form Card -->
-    <left>
-        <ScrollPane fitToWidth="true" style="-fx-background: transparent; -fx-border-color: transparent;">
-            <VBox spacing="20" styleClass="card" prefWidth="380">
-                <padding>
-                    <Insets top="20" right="20" bottom="20" left="20"/>
-                </padding>
+    <!-- Center: Main Content -->
+    <center>
+        <SplitPane dividerPositions="0.25">
 
-                <Label text="Ajouter / Modifier un Voyage" styleClass="card-title"/>
+            <!-- Left: Statistics Panel -->
+            <VBox spacing="20" styleClass="stat-card">
+                <Label text="📊 Statistiques Rapides" styleClass="card-title"/>
 
                 <GridPane hgap="10" vgap="15">
-                    <columnConstraints>
-                        <ColumnConstraints percentWidth="45"/>
-                        <ColumnConstraints percentWidth="55"/>
-                    </columnConstraints>
+                    <Label text="Voyages total:" GridPane.rowIndex="0" GridPane.columnIndex="0"
+                           styleClass="stat-title"/>
+                    <Label fx:id="totalVoyagesLabel" text="0" GridPane.rowIndex="0" GridPane.columnIndex="1"
+                           styleClass="stat-value"/>
 
-                    <!-- Places disponibles -->
-                    <Label text="Places disponibles:" styleClass="label-field" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
-                    <TextField fx:id="placesField" GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+                    <Label text="Places disponibles:" GridPane.rowIndex="1" GridPane.columnIndex="0"
+                           styleClass="stat-title"/>
+                    <Label fx:id="totalPlacesLabel" text="0" GridPane.rowIndex="1" GridPane.columnIndex="1"
+                           styleClass="stat-value"/>
 
-                    <!-- Prix -->
-                    <Label text="Prix (DT):" styleClass="label-field" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
-                    <TextField fx:id="prixField" GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+                    <Label text="Voyages aujourd'hui:" GridPane.rowIndex="2" GridPane.columnIndex="0"
+                           styleClass="stat-title"/>
+                    <Label fx:id="todayVoyagesLabel" text="0" GridPane.rowIndex="2" GridPane.columnIndex="1"
+                           styleClass="stat-value"/>
 
-                    <!-- Ligne ID -->
-                    <Label text="ID Ligne:" styleClass="label-field" GridPane.rowIndex="2" GridPane.columnIndex="0"/>
-                    <ComboBox fx:id="ligneIdCombo" GridPane.rowIndex="2" GridPane.columnIndex="1"/>
-
-                    <!-- Conducteur ID -->
-                    <Label text="ID Conducteur:" styleClass="label-field" GridPane.rowIndex="3" GridPane.columnIndex="0"/>
-                    <ComboBox fx:id="conducteurIdCombo" GridPane.rowIndex="3" GridPane.columnIndex="1"/>
-
-                    <!-- Véhicule ID -->
-                    <Label text="ID Véhicule:" styleClass="label-field" GridPane.rowIndex="4" GridPane.columnIndex="0"/>
-                    <ComboBox fx:id="vehiculeIdCombo" GridPane.rowIndex="4" GridPane.columnIndex="1"/>
-
-                    <!-- Horaire ID -->
-                    <Label text="ID Horaire:" styleClass="label-field" GridPane.rowIndex="5" GridPane.columnIndex="0"/>
-                    <ComboBox fx:id="horaireIdCombo" GridPane.rowIndex="5" GridPane.columnIndex="1"/>
+                    <Label text="Taux d'occupation:" GridPane.rowIndex="3" GridPane.columnIndex="0"
+                           styleClass="stat-title"/>
+                    <Label fx:id="tauxOccupationLabel" text="0%" GridPane.rowIndex="3" GridPane.columnIndex="1"
+                           styleClass="stat-value"/>
                 </GridPane>
 
-                <!-- Buttons -->
-                <HBox spacing="10" alignment="CENTER">
-                    <Button text="Ajouter" fx:id="ajouterButton" styleClass="btn btn-success" prefWidth="90"/>
-                    <Button text="Modifier" fx:id="modifierButton" styleClass="btn btn-primary" prefWidth="90"/>
-                    <Button text="Supprimer" fx:id="supprimerButton" styleClass="btn btn-danger" prefWidth="90"/>
-                </HBox>
+                <Separator/>
+
+                <Label text="📈 Graphiques" styleClass="card-title"/>
+                <BarChart fx:id="voyagesParLigneChart" prefHeight="200">
+                    <xAxis><CategoryAxis label="Lignes"/></xAxis>
+                    <yAxis><NumberAxis label="Nombre de voyages"/></yAxis>
+                </BarChart>
             </VBox>
-        </ScrollPane>
-    </left>
 
-    <!-- Center: TableView Card -->
-    <center>
-        <VBox spacing="15" styleClass="card">
-            <padding>
-                <Insets top="20" right="20" bottom="20" left="20"/>
-            </padding>
+            <!-- Center: Voyages Table -->
+            <VBox spacing="15">
+                <HBox spacing="10" alignment="CENTER_LEFT">
+                    <Label text="Liste des Voyages" styleClass="card-title"/>
+                    <HBox spacing="5" HBox.hgrow="ALWAYS" alignment="CENTER_RIGHT">
+                        <Button text="➕ Nouveau" styleClass="btn btn-success"/>
+                        <Button text="📊 Statistiques" styleClass="btn btn-primary"/>
+                        <Button text="💰 Paiement" styleClass="btn btn-warning"/>
+                        <Button text="📄 Rapport" styleClass="btn btn-info"/>
+                    </HBox>
+                </HBox>
 
-            <Label text="Voyages existants (Avec détails)" styleClass="card-title"/>
-            <TableView fx:id="voyageTable" prefHeight="400" styleClass="table-striped">
-                <columns>
-                    <TableColumn fx:id="voyageIdCol" text="ID" prefWidth="60"/>
-                    <TableColumn fx:id="placesCol" text="Places" prefWidth="60"/>
-                    <TableColumn fx:id="prixCol" text="Prix" prefWidth="60"/>
-                    <TableColumn fx:id="ligneCol" text="Ligne" prefWidth="120"/>
-                    <TableColumn fx:id="chauffeurCol" text="Chauffeur" prefWidth="150"/>
-                    <TableColumn fx:id="vehiculeCol" text="Véhicule" prefWidth="180"/>
-                    <TableColumn fx:id="dateCol" text="Date" prefWidth="90"/>
-                    <TableColumn fx:id="departCol" text="Départ" prefWidth="70"/>
-                    <TableColumn fx:id="arriveCol" text="Arrivée" prefWidth="70"/>
-                    <TableColumn fx:id="retardCol" text="Retard" prefWidth="70"/>
-                </columns>
-            </TableView>
-        </VBox>
+                <TableView fx:id="voyageTable" prefHeight="400">
+                    <columns>
+                        <TableColumn text="ID" prefWidth="50"/>
+                        <TableColumn text="Ligne" prefWidth="100"/>
+                        <TableColumn text="Chauffeur" prefWidth="150"/>
+                        <TableColumn text="Véhicule" prefWidth="150"/>
+                        <TableColumn text="Date" prefWidth="100"/>
+                        <TableColumn text="Départ" prefWidth="80"/>
+                        <TableColumn text="Arrivée" prefWidth="80"/>
+                        <TableColumn text="Places" prefWidth="70"/>
+                        <TableColumn text="Prix" prefWidth="70"/>
+                        <TableColumn text="Actions" prefWidth="150">
+                            <cellFactory>
+                                <TableColumn fx:factory="tableRow">
+                                    <HBox spacing="5">
+                                        <Button text="Modifier" styleClass="btn-sm btn-primary"/>
+                                        <Button text="Supprimer" styleClass="btn-sm btn-danger"/>
+                                        <Button text="Réserver" styleClass="btn-sm btn-success"/>
+                                    </HBox>
+                                </TableColumn>
+                            </cellFactory>
+                        </TableColumn>
+                    </columns>
+                </TableView>
+            </VBox>
+
+            <!-- Right: Payment and QR Code -->
+            <VBox spacing="20" styleClass="card">
+                <Label text="💳 Paiement & Ticket" styleClass="card-title"/>
+
+                <VBox spacing="15" fx:id="paymentSection">
+                    <Label text="Sélectionnez un voyage pour payer"/>
+
+                    <ImageView fx:id="qrCodeImage" fitWidth="200" fitHeight="200"
+                               visible="false"/>
+
+                    <TextArea fx:id="ticketDetailsArea" prefHeight="150"
+                              editable="false" wrapText="true"/>
+
+                    <HBox spacing="10">
+                        <Button text="Générer QR Code" styleClass="btn btn-primary"/>
+                        <Button text="Imprimer Ticket" styleClass="btn btn-secondary"/>
+                        <Button text="Envoyer par Email" styleClass="btn btn-info"/>
+                    </HBox>
+                </VBox>
+            </VBox>
+
+        </SplitPane>
     </center>
+
+    <!-- Bottom: Status Bar -->
+    <bottom>
+        <HBox style="-fx-background-color: #34495e; -fx-padding: 5 15;">
+            <Label text="© 2024 SmartBus - Système de Transport Intelligent"
+                   style="-fx-text-fill: white;"/>
+            <Label fx:id="statusLabel" text="Prêt"
+                   style="-fx-text-fill: #2ecc71;" HBox.hgrow="ALWAYS"
+                   alignment="CENTER_RIGHT"/>
+        </HBox>
+    </bottom>
 
 </BorderPane>

@@ -3,19 +3,22 @@ package alternate.smartbus.controller;
 import alternate.smartbus.entity.VoyageInput;
 import alternate.smartbus.entity.VoyageDetails;
 import alternate.smartbus.service.VoyageService;
+import alternate.smartbus.service.RechercheService;
 
 import java.sql.SQLException;
+import java.time.LocalDate;
 import java.util.List;
+import java.util.Map;
 
 public class VoyageController {
 
-    private VoyageService service = new VoyageService();
+    private VoyageService voyageService = new VoyageService();
+    private RechercheService rechercheService = new RechercheService();
 
-    // ==== عمليات على VoyageInput ====
-
+    // ==== عمليات CRUD ====
     public List<VoyageInput> getAllVoyagesInput() {
         try {
-            return service.getAllVoyagesInput();
+            return voyageService.getAllVoyagesInput();
         } catch (SQLException e) {
             e.printStackTrace();
             return List.of();
@@ -24,7 +27,7 @@ public class VoyageController {
 
     public void creerVoyage(VoyageInput v) {
         try {
-            service.ajouterVoyage(v);
+            voyageService.ajouterVoyage(v);
         } catch (SQLException e) {
             e.printStackTrace();
         }
@@ -32,7 +35,7 @@ public class VoyageController {
 
     public void modifierVoyage(VoyageInput v) {
         try {
-            service.modifierVoyage(v);
+            voyageService.modifierVoyage(v);
         } catch (SQLException e) {
             e.printStackTrace();
         }
@@ -40,17 +43,16 @@ public class VoyageController {
 
     public void supprimerVoyage(int id) {
         try {
-            service.supprimerVoyage(id);
+            voyageService.supprimerVoyage(id);
         } catch (SQLException e) {
             e.printStackTrace();
         }
     }
 
     // ==== عمليات على VoyageDetails ====
-
     public List<VoyageDetails> getAllVoyagesDetails() {
         try {
-            return service.getAllVoyagesDetails();
+            return voyageService.getAllVoyagesDetails();
         } catch (SQLException e) {
             e.printStackTrace();
             return List.of();
@@ -58,19 +60,18 @@ public class VoyageController {
     }
 
     // ==== الحصول على قائمة IDs ====
-
     public List<Integer> getAllLigneIds() {
         try {
-            return service.getAllLigneIds();
+            return voyageService.getAllLigneIds();
         } catch (SQLException e) {
             e.printStackTrace();
             return List.of();
         }
     }
 
-    public List<Integer> getAllChauffeurIds() {
+    public List<String> getAllChauffeurNoms() {
         try {
-            return service.getAllChauffeurIds();
+            return voyageService.getAllChauffeurNoms();
         } catch (SQLException e) {
             e.printStackTrace();
             return List.of();
@@ -79,7 +80,7 @@ public class VoyageController {
 
     public List<Integer> getAllVehiculeIds() {
         try {
-            return service.getAllVehiculeIds();
+            return voyageService.getAllVehiculeIds();
         } catch (SQLException e) {
             e.printStackTrace();
             return List.of();
@@ -88,7 +89,35 @@ public class VoyageController {
 
     public List<Integer> getAllHoraireIds() {
         try {
-            return service.getAllHoraireIds();
+            return voyageService.getAllHoraireIds();
+        } catch (SQLException e) {
+            e.printStackTrace();
+            return List.of();
+        }
+    }
+
+    // ==== البحث والترتيب ====
+    public List<VoyageDetails> rechercherVoyages(String critere, String valeur) {
+        try {
+            return rechercheService.rechercherVoyages(critere, valeur);
+        } catch (SQLException e) {
+            e.printStackTrace();
+            return List.of();
+        }
+    }
+
+    public List<VoyageDetails> rechercherParDate(LocalDate date) {
+        try {
+            return rechercheService.rechercherParDate(date);
+        } catch (SQLException e) {
+            e.printStackTrace();
+            return List.of();
+        }
+    }
+
+    public List<VoyageDetails> trierVoyages(String critere, boolean ascendant) {
+        try {
+            return voyageService.trierVoyages(critere, ascendant);
         } catch (SQLException e) {
             e.printStackTrace();
             return List.of();
